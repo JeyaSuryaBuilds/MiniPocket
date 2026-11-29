@@ -5,6 +5,7 @@ from model import MiniGPT
 
 app = FastAPI(title="MiniPocket API")
 
+# Model Load பண்றது
 ckpt = torch.load("checkpoints/minipocket.pt", map_location="cpu")
 chars = ckpt["chars"]
 stoi = {c: i for i, c in enumerate(chars)}
@@ -22,6 +23,11 @@ class GenReq(BaseModel):
 @app.get("/")
 def root():
     return {"name": "MiniPocket", "status": "ok"}
+
+# 👇 புதுசா சேர்க்கப்பட்ட UptimeRobot-க்கான Health Check Endpoint
+@app.api_route("/health", methods=["GET", "HEAD"])
+def health_check():
+    return {"status": "healthy"}
 
 @app.post("/generate")
 def generate(req: GenReq):
